@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-g">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bússola da 2ª Fase OAB</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -12,95 +12,111 @@
         <p>Responda com sinceridade para descobrir sua área de maior afinidade.</p>
         
         <form id="quiz-form">
-            <div class="section-title">Parte 1: Sua Jornada na Faculdade</div>
-
-            <div class="question">
-                <p>1. Qual grupo de matérias você dominava com mais naturalidade durante a graduação?</p>
-                <label><input type="radio" name="q1" value="Penal" required> Dogmática Penal, Criminologia e Processo Penal.</label>
-                <label><input type="radio" name="q1" value="Civil"> Direito das Obrigações, Contratos e Família.</label>
-                <label><input type="radio" name="q1" value="Trabalho"> Direito Individual e Coletivo do Trabalho.</label>
-                <label><input type="radio" name="q1" value="Tributário"> Sistema Tributário Nacional e Legislação Específica.</label>
+            
+            <div id="data-section">
+                <div class="section-title">Passo 1: Seus Dados</div>
+                <div class="question">
+                    <label for="nome">Nome Completo:</label>
+                    <input type="text" id="nome" name="nome" class="text-input" placeholder="Digite seu nome completo">
+                </div>
+                <div class="question">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" class="text-input" placeholder="Digite seu melhor e-mail">
+                </div>
+                <div class="consent-box">
+                    <label>
+                        <input type="checkbox" id="lgpd_consent" name="lgpd_consent">
+                        Eu concordo em compartilhar meu nome e e-mail. Entendo que estes dados serão salvos junto ao meu resultado do quiz para fins de registro e futuro contato, conforme a Lei Geral de Proteção de Dados (LGPD).
+                    </label>
+                </div>
+                <button type="button" id="start-quiz-btn">Iniciar Quiz</button>
             </div>
 
-            <div class="question">
-                <p>2. Que tipo de prova da faculdade você mais gostava de fazer?</p>
-                <label><input type="radio" name="q2" value="Penal" required> Peças práticas simulando uma defesa criminal ou pareceres complexos.</label>
-                <label><input type="radio" name="q2" value="Constitucional"> Questões discursivas sobre controle de constitucionalidade e direitos fundamentais.</label>
-                <label><input type="radio" name="q2" value="Civil"> Casos práticos longos envolvendo múltiplas áreas do Direito Civil (ex: sucessões com obrigações).</label>
-                <label><input type="radio" name="q2" value="Tributário"> Questões objetivas e cálculos de tributos.</label>
+            <div id="quiz-section" class="hidden">
+                <div class="section-title">Passo 2: Responda ao Questionário</div>
+
+                <div class="question">
+                    <p>1. Qual grupo de matérias você dominava com mais naturalidade durante a graduação?</p>
+                    <label><input type="radio" name="q1" value="Penal" required> Dogmática Penal, Criminologia e Processo Penal.</label>
+                    <label><input type="radio" name="q1" value="Civil"> Direito das Obrigações, Contratos e Família.</label>
+                    <label><input type="radio" name="q1" value="Trabalho"> Direito Individual e Coletivo do Trabalho.</label>
+                    <label><input type="radio" name="q1" value="Tributário"> Sistema Tributário Nacional e Legislação Específica.</label>
+                </div>
+    
+                <div class="question">
+                    <p>2. Que tipo de prova da faculdade você mais gostava de fazer?</p>
+                    <label><input type="radio" name="q2" value="Penal" required> Peças práticas simulando uma defesa criminal ou pareceres complexos.</label>
+                    <label><input type="radio" name="q2" value="Constitucional"> Questões discursivas sobre controle de constitucionalidade e direitos fundamentais.</label>
+                    <label><input type="radio" name="q2" value="Civil"> Casos práticos longos envolvendo múltiplas áreas do Direito Civil.</label>
+                    <label><input type="radio" name="q2" value="Tributário"> Questões objetivas e cálculos de tributos.</label>
+                </div>
+
+                <div class="question">
+                    <p>3. Fora da faculdade, que tipo de leitura jurídica ou notícia mais te atrai?</p>
+                    <label><input type="radio" name="q3" value="Penal" required> Análises de grandes casos criminais e debates sobre política criminal.</label>
+                    <label><input type="radio" name="q3" value="Administrativo"> Discussões sobre licitações, concursos públicos e a máquina estatal.</label>
+                    <label><input type="radio" name="q3" value="Trabalho"> Notícias sobre greves, sindicatos e novas tecnologias no mundo do trabalho.</label>
+                    <label><input type="radio" name="q3" value="Empresarial"> Artigos sobre fusões, aquisições, startups e recuperação judicial.</label>
+                </div>
+    
+                <div class="question">
+                    <p>4. Se você fosse escrever seu TCC hoje sobre um tema livre, qual seria a área?</p>
+                    <label><input type="radio" name="q4" value="Constitucional" required> Ativismo judicial e os limites do poder do STF.</label>
+                    <label><input type="radio" name="q4" value="Tributário"> A guerra fiscal entre os estados ou a tributação de novas tecnologias.</label>
+                    <label><input type="radio" name="q4" value="Civil"> Os desafios dos contratos digitais ou a responsabilidade civil na internet.</label>
+                    <label><input type="radio" name="q4" value="Trabalho"> O impacto da inteligência artificial nas relações de emprego.</label>
+                </div>
+
+                <div class="question">
+                    <p>5. Ao se deparar com um problema jurídico complexo, qual é sua primeira inclinação?</p>
+                    <label><input type="radio" name="q5" value="Tributário" required> Organizar os fatos de forma lógica e procurar a regra matemática aplicável na legislação.</label>
+                    <label><input type="radio" name="q5" value="Penal" required> Construir uma narrativa forte e explorar a fundo a teoria e os princípios para defender uma tese.</label>
+                    <label><input type="radio" name="q5" value="Civil" required> Mapear a interconexão de várias normas e princípios para encontrar a solução mais equilibrada.</label>
+                    <label><input type="radio" name="q5" value="Administrativo"> Analisar o problema sob a ótica do interesse público versus o direito individual.</label>
+                </div>
+    
+                <div class="question">
+                    <p>6. Você se sente mais confortável com:</p>
+                    <label><input type="radio" name="q6" value="Trabalho" required> Um ramo do direito dinâmico, com forte apelo social e audiências frequentes.</label>
+                    <label><input type="radio" name="q6" value="Empresarial" required> Um ambiente mais corporativo, com foco em negociações e estruturação de negócios.</label>
+                    <label><input type="radio" name="q6" value="Civil" required> A vastidão e a tradição do Direito Civil, que é a base para quase tudo.</label>
+                    <label><input type="radio" name="q6" value="Constitucional" required> Debates teóricos e abstratos que definem os rumos do país.</label>
+                </div>
+    
+                <div class="question">
+                    <p>7. Qual tipo de argumento te convence mais facilmente?</p>
+                    <label><input type="radio" name="q7" value="Tributário" required> Um argumento baseado na aplicação estrita da lei e da lógica formal.</label>
+                    <label><input type="radio" name="q7" value="Penal" required> Um argumento que explora a psicologia, a intenção (dolo/culpa) e as circunstâncias humanas.</label>
+                    <label><input type="radio" name="q7" value="Trabalho" required> Um argumento que considera o desequilíbrio entre as partes e busca a justiça social.</label>
+                    <label><input type="radio" name="q7" value="Constitucional" required> Um argumento baseado em princípios fundamentais e precedentes de cortes superiores.</label>
+                </div>
+
+                <div class="question">
+                    <p>8. Qual ambiente de trabalho você visualiza para seu futuro?</p>
+                    <label><input type="radio" name="q8" value="Penal" required> Advocacia criminal autônoma, Defensoria Pública ou Ministério Público.</label>
+                    <label><input type="radio" name="q8" value="Administrativo"> Procuradorias (AGU, PGM, PGE), agências reguladoras ou escritórios focados em licitações.</label>
+                    <label><input type="radio" name="q8" value="Trabalho"> Departamento jurídico de empresa, sindicato ou escritório especializado em advocacia trabalhista.</label>
+                    <label><input type="radio" name="q8" value="Empresarial"> Grandes escritórios (full service), focado em societário, M&A ou mercado de capitais.</label>
+                </div>
+    
+                <div class="question">
+                    <p>9. Que tipo de cliente você gostaria de defender?</p>
+                    <label><input type="radio" name="q9" value="Civil" required> Pessoas comuns em seus problemas do dia a dia (divórcio, herança, contratos).</label>
+                    <label><input type="radio" name="q9" value="Trabalho" required> O trabalhador buscando seus direitos ou a empresa buscando conformidade com a lei.</label>
+                    <label><input type="radio" name="q9" value="Tributário" required> Empresas (pequenas ou grandes) buscando pagar seus impostos de forma correta e eficiente.</label>
+                    <label><input type="radio" name="q9" value="Penal" required> Indivíduos acusados de um crime, defendendo seu direito à liberdade.</label>
+                </div>
+    
+                <div class="question">
+                    <p>10. Qual impacto você gostaria de causar com sua profissão?</p>
+                    <label><input type="radio" name="q10" value="Constitucional" required> Influenciar os grandes debates nacionais e a interpretação da Constituição.</label>
+                    <label><input type="radio" name="q10" value="Trabalho" required> Promover relações de trabalho mais justas e equilibradas.</label>
+                    <label><input type="radio" name="q10" value="Empresarial" required> Ajudar a construir empresas, gerar empregos e movimentar a economia.</label>
+                    <label><input type="radio" name="q10" value="Penal" required> Garantir o direito de defesa e lutar contra injustiças no sistema criminal.</label>
+                </div>
+
+                <button type="submit">Ver Meu Resultado</button>
             </div>
-
-            <div class="section-title">Parte 2: Seus Interesses e Curiosidades</div>
-
-            <div class="question">
-                <p>3. Fora da faculdade, que tipo de leitura jurídica ou notícia mais te atrai?</p>
-                <label><input type="radio" name="q3" value="Penal" required> Análises de grandes casos criminais e debates sobre política criminal.</label>
-                <label><input type="radio" name="q3" value="Administrativo"> Discussões sobre licitações, concursos públicos e a máquina estatal.</label>
-                <label><input type="radio" name="q3" value="Trabalho"> Notícias sobre greves, sindicatos e novas tecnologias no mundo do trabalho.</label>
-                <label><input type="radio" name="q3" value="Empresarial"> Artigos sobre fusões, aquisições, startups e recuperação judicial.</label>
-            </div>
-
-            <div class="question">
-                <p>4. Se você fosse escrever seu TCC hoje sobre um tema livre, qual seria a área?</p>
-                <label><input type="radio" name="q4" value="Constitucional" required> Ativismo judicial e os limites do poder do STF.</label>
-                <label><input type="radio" name="q4" value="Tributário"> A guerra fiscal entre os estados ou a tributação de novas tecnologias.</label>
-                <label><input type="radio" name="q4" value="Civil"> Os desafios dos contratos digitais ou a responsabilidade civil na internet.</label>
-                <label><input type="radio" name="q4" value="Trabalho"> O impacto da inteligência artificial nas relações de emprego.</label>
-            </div>
-
-            <div class="section-title">Parte 3: Sua Forma de Pensar o Direito</div>
-
-            <div class="question">
-                <p>5. Ao se deparar com um problema jurídico complexo, qual é sua primeira inclinação?</p>
-                <label><input type="radio" name="q5" value="Tributário" required> Organizar os fatos de forma lógica e procurar a regra matemática aplicável na legislação.</label>
-                <label><input type="radio" name="q5" value="Penal" required> Construir uma narrativa forte e explorar a fundo a teoria e os princípios para defender uma tese.</label>
-                <label><input type="radio" name="q5" value="Civil" required> Mapear a interconexão de várias normas e princípios para encontrar a solução mais equilibrada.</label>
-                <label><input type="radio" name="q5" value="Administrativo"> Analisar o problema sob a ótica do interesse público versus o direito individual.</label>
-            </div>
-
-            <div class="question">
-                <p>6. Você se sente mais confortável com:</p>
-                <label><input type="radio" name="q6" value="Trabalho" required> Um ramo do direito dinâmico, com forte apelo social e audiências frequentes.</label>
-                <label><input type="radio" name="q6" value="Empresarial" required> Um ambiente mais corporativo, com foco em negociações e estruturação de negócios.</label>
-                <label><input type="radio" name="q6" value="Civil" required> A vastidão e a tradição do Direito Civil, que é a base para quase tudo.</label>
-                <label><input type="radio" name="q6" value="Constitucional" required> Debates teóricos e abstratos que definem os rumos do país.</label>
-            </div>
-
-            <div class="question">
-                <p>7. Qual tipo de argumento te convence mais facilmente?</p>
-                <label><input type="radio" name="q7" value="Tributário" required> Um argumento baseado na aplicação estrita da lei e da lógica formal.</label>
-                <label><input type="radio" name="q7" value="Penal" required> Um argumento que explora a psicologia, a intenção (dolo/culpa) e as circunstâncias humanas.</label>
-                <label><input type="radio" name="q7" value="Trabalho" required> Um argumento que considera o desequilíbrio entre as partes e busca a justiça social.</label>
-                <label><input type="radio" name="q7" value="Constitucional" required> Um argumento baseado em princípios fundamentais e precedentes de cortes superiores.</label>
-            </div>
-
-            <div class="section-title">Parte 4: Seu Futuro Profissional</div>
-
-            <div class="question">
-                <p>8. Qual ambiente de trabalho você visualiza para seu futuro?</p>
-                <label><input type="radio" name="q8" value="Penal" required> Advocacia criminal autônoma, Defensoria Pública ou Ministério Público.</label>
-                <label><input type="radio" name="q8" value="Administrativo"> Procuradorias (AGU, PGM, PGE), agências reguladoras ou escritórios focados em licitações.</label>
-                <label><input type="radio" name="q8" value="Trabalho"> Departamento jurídico de empresa, sindicato ou escritório especializado em advocacia trabalhista.</label>
-                <label><input type="radio" name="q8" value="Empresarial"> Grandes escritórios (full service), focado em societário, M&A ou mercado de capitais.</label>
-            </div>
-
-            <div class="question">
-                <p>9. Que tipo de cliente você gostaria de defender?</p>
-                <label><input type="radio" name="q9" value="Civil" required> Pessoas comuns em seus problemas do dia a dia (divórcio, herança, contratos).</label>
-                <label><input type="radio" name="q9" value="Trabalho" required> O trabalhador buscando seus direitos ou a empresa buscando conformidade com a lei.</label>
-                <label><input type="radio" name="q9" value="Tributário" required> Empresas (pequenas ou grandes) buscando pagar seus impostos de forma correta e eficiente.</label>
-                <label><input type="radio" name="q9" value="Penal" required> Indivíduos acusados de um crime, defendendo seu direito à liberdade.</label>
-            </div>
-
-            <div class="question">
-                <p>10. Qual impacto você gostaria de causar com sua profissão?</p>
-                <label><input type="radio" name="q10" value="Constitucional" required> Influenciar os grandes debates nacionais e a interpretação da Constituição.</label>
-                <label><input type="radio" name="q10" value="Trabalho" required> Promover relações de trabalho mais justas e equilibradas.</label>
-                <label><input type="radio" name="q10" value="Empresarial" required> Ajudar a construir empresas, gerar empregos e movimentar a economia.</label>
-                <label><input type="radio" name="q10" value="Penal" required> Garantir o direito de defesa e lutar contra injustiças no sistema criminal.</label>
-            </div>
-
-            <button type="submit">Ver Meu Resultado</button>
         </form>
 
         <div id="result-container" class="hidden">

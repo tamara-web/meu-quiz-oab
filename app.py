@@ -1,31 +1,25 @@
-# Importa as ferramentas que já usávamos
 from flask import Flask, render_template, request, jsonify
-# Importa as novas ferramentas para o banco de dados
 from flask_sqlalchemy import SQLAlchemy
-import os # Usado para construir o caminho do arquivo do banco de dados
+import os
 
 # --- CONFIGURAÇÃO INICIAL ---
 app = Flask(__name__)
-
-# Configuração do Banco de Dados
-# Pega o caminho absoluto da pasta do projeto
 basedir = os.path.abspath(os.path.dirname(__file__))
-# Define o caminho para o arquivo do banco de dados (será 'database.db' dentro da pasta do projeto)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, 'database.db')
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False # Desativa notificações desnecessárias
-
-# Inicializa a extensão do banco de dados
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 
 
-# --- MODELO DO BANCO DE DADOS ---
-# Aqui definimos a "tabela" onde guardaremos os resultados.
-# Pense nisso como as colunas de uma planilha do Excel.
+# --- MODELO DO BANCO DE DADOS (ATUALIZADO) ---
 class ResultadoQuiz(db.Model):
-    id = db.Column(db.Integer, primary_key=True) # Um ID único para cada resultado
+    id = db.Column(db.Integer, primary_key=True)
+    # NOVAS COLUNAS:
+    nome = db.Column(db.String(150), nullable=False)
+    email = db.Column(db.String(150), nullable=False)
+    # COLUNAS ANTIGAS:
     area_primaria = db.Column(db.String(50), nullable=False)
     area_secundaria = db.Column(db.String(50), nullable=False)
-    # Podemos adicionar mais colunas no futuro, como o nome do usuário, a data, etc.
+
 
 # --- ROTAS DA APLICAÇÃO ---
 @app.route('/')
@@ -35,47 +29,55 @@ def index():
 @app.route('/resultado', methods=['POST'])
 def calcular_resultado():
     answers = request.json
-
+    
     scores = {
         "Penal": 0, "Civil": 0, "Trabalho": 0, "Tributário": 0,
         "Administrativo": 0, "Constitucional": 0, "Empresarial": 0
     }
 
+    # A lógica de cálculo do score continua a mesma
     for question, area in answers.items():
         if area in scores:
             scores[area] += 1
-
+    
     sorted_scores = sorted(scores.items(), key=lambda item: item[1], reverse=True)
-
+    
     primary_result = sorted_scores[0][0]
     secondary_result = sorted_scores[1][0]
+    
+    # --- LÓGICA DO BANCO DE DADOS (ATUALIZADA) ---
+    try:
+        # Pega o nome e o e-mail que vieram do formulário
+        user_name = answers.get('nome')
+        user_email = answers.get('email')
 
-    # --- LÓGICA DO BANCO DE DADOS ---
-    # 1. Cria um novo objeto 'ResultadoQuiz' com os dados calculados
-    novo_resultado = ResultadoQuiz(
-        area_primaria=primary_result,
-        area_secundaria=secondary_result
-    )
-
-    # 2. Adiciona o novo resultado à "sessão" do banco de dados (uma área de preparação)
-    db.session.add(novo_resultado)
-
-    # 3. "Commita" a sessão, salvando permanentemente os dados no arquivo do banco de dados
-    db.session.commit()
-    # --- FIM DA LÓGICA DO BANCO DE DADOS ---
+        # Cria o novo objeto de resultado com as novas informações
+        novo_resultado = ResultadoQuiz(
+            nome=user_name,
+            email=user_email,
+            area_primaria=primary_result,
+            area_secundaria=secondary_result
+        )
+        
+        db.session.add(novo_resultado)
+        db.session.commit()
+    except Exception as e:
+        # Se algo der errado ao salvar no BD, imprime o erro no terminal
+        print(f"Erro ao salvar no banco de dados: {e}")
+        db.session.rollback() # Desfaz a tentativa de salvamento
 
     return jsonify({
         'resultado_primario': primary_result,
-        'resultado_secundaria': secondary_result
+        'resultado_secundario': secondary_result
     })
 
 # --- COMANDO PARA INICIALIZAR O BANCO DE DADOS ---
-# Esta parte não é uma rota, mas um comando de terminal que vamos usar uma única vez.
 @app.cli.command('init-db')
 def init_db_command():
-    """Cria as tabelas do banco de dados."""
-    db.create_all()
-    print('Banco de dados inicializado.')
+    """Cria/recria as tabelas do banco de dados."""
+    db.drop_all() # Apaga as tabelas antigas
+    db.create_all() # Cria as tabelas novas
+    print('Banco de dados reinicializado com o novo schema.')
 
 if __name__ == '__main__':
     app.run(debug=True)
